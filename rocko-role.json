@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "pack_id": "rocko-3d-blender-skills",
+  "pack_kind": "skill_pack",
+  "name": "Rocko 3D Blender Skills",
+  "version": "1.0.0",
+  "description": "Curated 3D and Blender production workflows covering blockout to game-ready GLB export, UV unwrapping and PBR baking, skeleton rigging and skinning weights, watertight mesh QA and LODs, and Gaussian splat cleanup.",
+  "author": "aivrar",
+  "license": "MIT",
+  "recommended_apps": [],
+  "skills": [
+    {
+      "name": "blockout-to-game-ready-glb",
+      "description": "Convert a 3D greybox silhouette in Blender into a clean, metric-scaled, transform-applied, game-ready glTF 2.0 binary (GLB) asset.",
+      "file": "skills/blockout-to-game-ready-glb.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "gaussian-splat-cleanup",
+      "description": "Inspect, prune, align, and optimize 3D Gaussian Splat (.ply and .splat) captures for clean real-time rendering in SuperSplat and gsplat workflows.",
+      "file": "skills/gaussian-splat-cleanup.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "mesh-watertight-qa-and-lod",
+      "description": "Audit and repair mesh watertightness, manifold integrity, and normals with Blender, trimesh, manifold3d, and Open3D, then generate verified LOD chains.",
+      "file": "skills/mesh-watertight-qa-and-lod.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "skeleton-rigging-and-weights",
+      "description": "Build clean game-ready armatures, validate automated UniRig or manual rigs, enforce 4-bone normalized skinning weights, and stress-test deformations.",
+      "file": "skills/skeleton-rigging-and-weights.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "uv-unwrap-and-pbr-bake",
+      "description": "Author distortion-free UVs with uniform texel density and bake clean MikkTSpace PBR maps (Normal, AO, ORM) ready for real-time engines.",
+      "file": "skills/uv-unwrap-and-pbr-bake.md",
+      "allowed_tools": []
+    }
+  ],
+  "seasoning_receipt": {
+    "mined_patterns": 0,
+    "curated_lessons": 8,
+    "knowledge_records": 0,
+    "distilled_skills": 5,
+    "redactions_applied": 0,
+    "built_at": "2026-12-26T00:00:00+00:00"
+  },
+  "source": {
+    "kind": "local",
+    "repo_slug": null,
+    "commit_sha": null,
+    "tag": "v1.0.0"
+  }
+}
