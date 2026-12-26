@@ -1,6 +1,6 @@
 ---
 name: gaussian-splat-cleanup
-description: "Inspect, prune, align, and optimize 3D Gaussian Splat (.ply and .splat) captures for clean real-time rendering in SuperSplat and gsplat workflows."
+description: "Inspect, denoise, crop, align, and optimize 3D Gaussian Splatting captures for fast interactive web playback."
 ---
 
 # Gaussian Splat Cleanup
@@ -23,6 +23,18 @@ Use this procedure when inspecting, cleaning, and preparing 3D Gaussian Splat ca
 - Calibrate uniform scale against a known real-world reference dimension in the scene (door height, table width, or calibration marker) so 1 unit equals 1 meter.
 
 ## 4. Optimize Payload and Verify Multi-Angle QA
-- Drop higher-order spherical harmonics bands (SH1 to SH3) when materials are mostly diffuse; keeping SH0 alone often cuts payload size by more than 60 percent with minimal visual loss.
+- Drop higher-order spherical harmonics bands (SH1 to SH3) when materials are mostly diffuse; keeping SH0 alone reduces attribute storage in formats that omit discarded coefficients.
 - Export clean `.splat` or compressed `.ply` bundles targeting under 15 to 30 MB for responsive web streaming.
-- Orbit 360 degrees at low, eye-level, and top-down elevations while monitoring sort time and frame rate to confirm zero floating artifacts, clean edges, and stable 60 FPS playback.
+- Orbit 360 degrees at low, eye-level, and top-down elevations while monitoring sort time and frame rate to confirm zero floating artifacts, clean edges, and measure playback against the target frame budget.
+
+## Decode Gaussian attributes before filtering
+
+Read the property declarations and exporter convention for the PLY. In the common training layout opacity is a logit and axis scales are logarithmic. Decode alpha with sigmoid and each radius with exp before comparing physical values. An opacity logit of zero gives alpha 0.5. Applying a threshold of 0.02 directly to logits removes much more than transparent dust. Normalize valid quaternions, confirm component order against an elongated reference splat and count nonfinite records separately. Preserve a mapping to original row indices so a thin antenna or wisp of hair clipped by a trial filter can be restored.
+
+## Transform the whole Gaussian
+
+Fit the floor plane from a patch of well-observed ground. Exclude shadows and wall points. Rotate its normal to the target up axis and translate a measured contact point onto the stage. Apply the same rotation to ellipsoid orientations and multiply all three linear radii by the uniform scene scale. Equivalently transform each covariance by A times covariance times transpose of A. Rotating centers alone leaves anisotropic kernels leaning the old way. For view-dependent coefficients keep the direction basis consistent using the format's supported rotation or a scene-node transform. Check a glossy edge from two opposite views after conversion.
+
+## Profile visible overlap
+
+Save a fixed camera path through a frontal view, an edge-on view and a close pass. For each candidate encode, record bytes transferred, decoded memory, time to first complete frame and frame times after warmup at a fixed resolution. At 60 Hz each frame has about 16.7 ms. Large translucent splats near the lens can dominate blending time even after count reduction. Color removed points as a separate overlay to find filters cutting dense surface coverage. Compare edges against both dark and light backgrounds. If SH reduction changes a highlight during the orbit, keep its original coefficients and try cropping empty surroundings first.

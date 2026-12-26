@@ -1,6 +1,6 @@
 ---
 name: skeleton-rigging-and-weights
-description: "Build clean game-ready armatures, validate automated UniRig or manual rigs, enforce 4-bone normalized skinning weights, and stress-test deformations."
+description: "Build clean deformation armatures, enforce 4-bone normalized skinning weights, twist bones, and stress-test deformations."
 ---
 
 # Skeleton Rigging and Weights
@@ -26,3 +26,15 @@ Use this procedure when rigging characters or articulated creatures in Blender o
 - Create a temporary range-of-motion test action spanning extreme poses: full overhead reach, deep squat, spine twist, fist curl, and ankle flex.
 - Fix collapsing elbow or shoulder volume with clean weight gradients before deleting temporary test keys (or keep only approved production animations in NLA tracks).
 - Export to GLB with `Include Skinning` enabled and verify in a clean engine preview that rest pose, bone hierarchy, and animation playback show zero exploding vertices or inverted joints.
+
+## Isolate deformation errors
+
+Create a short diagnostic action. At frame 1 record rest pose, at 10 bend one elbow to 90 degrees, at 20 pronate the forearm, then combine both at frame 30. Mark a strip of vertices along the sleeve seam so axial rotation is visible. If the single bend caves in, move support loops or redistribute weights across the hinge. If axial rotation produces a narrow spiral, add a deforming twist segment aligned to the forearm axis. Drive its local twist by a fraction of the wrist's relative twist and blend rings along the length. Bake driven motion to deform bones and replay with constraints disabled on a duplicate. Inspect the wrist for double rotation.
+
+## Verify the skin in its delivery pose
+
+On the exported mesh count positive influences by joint index, ignoring zero padding in the weight accessor. Check that every index references the correct skin and that each vertex sum is within the quantization tolerance of one. Sort influences on a sample vertex near each joint before and after pruning. Four small torso influences can displace the finger bone if automatic heat binding crossed a narrow air gap. Paint the intended group back, clean tiny values and normalize again. Compare the imported mesh in bind pose and under a root translation of exactly one meter. Detached accessories often reveal a missing parent or a second armature modifier.
+
+## Retarget in calibrated rest space
+
+Map source hips, chest, limbs and hands to target bones by anatomical role. Save the rest rotation offset for each mapped pair in consistent parent-local coordinates. Align axes with a calibration pose before transferring animated rotation deltas. Copying raw Euler components across different bone rolls can twist a stationary forearm. Use quaternion continuity between sampled keys and scale translation by measured target to source leg length. During a planted interval measure heel displacement in world space and correct the pelvis or solve the leg against a fixed contact marker. Inspect toes separately during foot roll so the correction does not pin the whole foot flat.

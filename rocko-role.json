@@ -3,48 +3,90 @@
   "pack_id": "rocko-3d-blender-skills",
   "pack_kind": "skill_pack",
   "name": "Rocko 3D Blender Skills",
-  "version": "1.0.0",
-  "description": "Curated 3D and Blender production workflows covering blockout to game-ready GLB export, UV unwrapping and PBR baking, skeleton rigging and skinning weights, watertight mesh QA and LODs, and Gaussian splat cleanup.",
+  "version": "2.0.0",
+  "description": "Production 3D and Blender workflows covering metric GLB export, UV and PBR cage baking, rigging and blendshapes, watertight LODs, bpy automation, Geometry Nodes, CAD decimation, and Gaussian splat cleanup.",
   "author": "aivrar",
   "license": "MIT",
   "recommended_apps": [],
   "skills": [
     {
       "name": "blockout-to-game-ready-glb",
-      "description": "Convert a 3D greybox silhouette in Blender into a clean, metric-scaled, transform-applied, game-ready glTF 2.0 binary (GLB) asset.",
+      "description": "Convert a 3D greybox silhouette in Blender into a clean, metric-scaled, transform-applied, game-ready glTF 2.0 binary asset.",
       "file": "skills/blockout-to-game-ready-glb.md",
       "allowed_tools": []
     },
     {
-      "name": "gaussian-splat-cleanup",
-      "description": "Inspect, prune, align, and optimize 3D Gaussian Splat (.ply and .splat) captures for clean real-time rendering in SuperSplat and gsplat workflows.",
-      "file": "skills/gaussian-splat-cleanup.md",
-      "allowed_tools": []
-    },
-    {
-      "name": "mesh-watertight-qa-and-lod",
-      "description": "Audit and repair mesh watertightness, manifold integrity, and normals with Blender, trimesh, manifold3d, and Open3D, then generate verified LOD chains.",
-      "file": "skills/mesh-watertight-qa-and-lod.md",
+      "name": "uv-unwrap-and-pbr-bake",
+      "description": "Author distortion-free UVs with uniform texel density and bake clean MikkTSpace PBR maps ready for real-time engines.",
+      "file": "skills/uv-unwrap-and-pbr-bake.md",
       "allowed_tools": []
     },
     {
       "name": "skeleton-rigging-and-weights",
-      "description": "Build clean game-ready armatures, validate automated UniRig or manual rigs, enforce 4-bone normalized skinning weights, and stress-test deformations.",
+      "description": "Build clean deformation armatures, enforce 4-bone normalized skinning weights, twist bones, and stress-test deformations.",
       "file": "skills/skeleton-rigging-and-weights.md",
       "allowed_tools": []
     },
     {
-      "name": "uv-unwrap-and-pbr-bake",
-      "description": "Author distortion-free UVs with uniform texel density and bake clean MikkTSpace PBR maps (Normal, AO, ORM) ready for real-time engines.",
-      "file": "skills/uv-unwrap-and-pbr-bake.md",
+      "name": "mesh-watertight-qa-and-lod",
+      "description": "Diagnose and repair non-manifold geometry, build clean multi-tier LOD chains, and author physics collision hulls.",
+      "file": "skills/mesh-watertight-qa-and-lod.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "gaussian-splat-cleanup",
+      "description": "Inspect, denoise, crop, align, and optimize 3D Gaussian Splatting captures for fast interactive web playback.",
+      "file": "skills/gaussian-splat-cleanup.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "blender-python-bpy-automation",
+      "description": "Write headless Blender Python scripts for deterministic procedural modeling, batch modifiers, material assignment, and repeatable GLB export.",
+      "file": "skills/blender-python-bpy-automation.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "geometry-nodes-and-procedural-assets",
+      "description": "Build parametric Geometry Nodes generators for modular architecture, cables, trim meshes, and instanced props with clean export attributes.",
+      "file": "skills/geometry-nodes-and-procedural-assets.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "sculpting-retopology-and-baking",
+      "description": "Retopologize high-resolution sculpts into animation-ready edge loops and bake artifact-free normal, AO, and curvature maps with explicit cages.",
+      "file": "skills/sculpting-retopology-and-baking.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "procedural-shader-nodes-and-baking",
+      "description": "Author procedural Blender shader graphs with wear, dirt, and edge-curvature masks and bake them down to clean portable PBR image maps.",
+      "file": "skills/procedural-shader-nodes-and-baking.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "facial-blendshapes-and-animation-retargeting",
+      "description": "Author ARKit-compatible facial blendshapes, clean NLA action clips, root-motion extraction, and cross-rig animation retargeting.",
+      "file": "skills/facial-blendshapes-and-animation-retargeting.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "cad-to-game-ready-optimization",
+      "description": "Convert dense CAD tessellations from STEP, STL, CadQuery, and OpenSCAD into crisp low-poly game meshes with weighted normals.",
+      "file": "skills/cad-to-game-ready-optimization.md",
+      "allowed_tools": []
+    },
+    {
+      "name": "blender-mcp-trimesh-and-ashen-handoff",
+      "description": "Coordinate external Blender MCP tools, vet CC0 asset textures, and validate trimesh triangle bridges for Ashen Core and Rocko 3D Studio.",
+      "file": "skills/blender-mcp-trimesh-and-ashen-handoff.md",
       "allowed_tools": []
     }
   ],
   "seasoning_receipt": {
     "mined_patterns": 0,
-    "curated_lessons": 8,
+    "curated_lessons": 24,
     "knowledge_records": 0,
-    "distilled_skills": 5,
+    "distilled_skills": 12,
     "redactions_applied": 0,
     "built_at": "2026-12-26T00:00:00+00:00"
   },
@@ -52,6 +94,6 @@
     "kind": "local",
     "repo_slug": null,
     "commit_sha": null,
-    "tag": "v1.0.0"
+    "tag": "v2.0.0"
   }
 }
