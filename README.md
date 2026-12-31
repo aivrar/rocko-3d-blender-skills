@@ -1,5 +1,7 @@
 # Rocko 3D Blender Skills
 
+![Rocko 3D Blender Skills](https://agentrocko.com/assets/skills/rocko-3d-blender-skills-hero.png)
+
 Version 2.0.0 · MIT · aivrar
 
 Production 3D and Blender workflows covering metric GLB export, UV and PBR cage baking, rigging and blendshapes, watertight LODs, bpy automation, Geometry Nodes, CAD decimation, and Gaussian splat cleanup.
